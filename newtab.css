@@ -535,3 +535,7 @@ iframe.ready {
   flex: 1;
   border-color: var(--muted);
 }
+.panel.file-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -8px;
+}
