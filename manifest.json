@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Biddabari Job Circular",
+  "version": "2.1",
+  "description": "Shows the Biddabari Job Circular page in a new tab, with bookmark folders.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["*://*.biddabari.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
