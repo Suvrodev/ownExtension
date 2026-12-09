@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>New Tab</title>
     <link rel="stylesheet" href="newtab.css" />
+    <link rel="stylesheet" href="css/import-export.css" />
+    <link rel="stylesheet" href="css/ai-button.css" />
   </head>
   <body>
     <div class="bg-glow g1"></div>
@@ -14,12 +16,20 @@
       <div class="left">
         <div class="logo">💼</div>
         <div>
-          <h1>Hi, Suvrodeb</h1>
+          <h1>Hi, Suvrode</h1>
           <p id="date"></p>
         </div>
       </div>
 
       <div class="right">
+        <button
+          id="aiBtn"
+          class="ai-btn"
+          type="button"
+          title="ChatGPT, Gemini, Claude"
+        >
+          ✨ AI
+        </button>
         <div id="clock" class="clock"></div>
         <button id="bmToggle" title="Bookmarks">★ Bookmarks</button>
         <button id="reloadBtn" title="Reload">⟳ Reload</button>

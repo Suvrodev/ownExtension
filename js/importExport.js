@@ -62,12 +62,8 @@ function initFileDrop() {
 
 export function initImportExport() {
   const input = document.getElementById("importFile");
-  document
-    .getElementById("exportBtn")
-    .addEventListener("click", exportBookmarks);
-  document
-    .getElementById("importBtn")
-    .addEventListener("click", () => input.click());
+  document.getElementById("exportBtn").addEventListener("click", exportBookmarks);
+  document.getElementById("importBtn").addEventListener("click", () => input.click());
   initFileDrop();
   input.addEventListener("change", async () => {
     if (input.files.length) await importBookmarks([...input.files]);

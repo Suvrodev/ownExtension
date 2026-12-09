@@ -1,0 +1,15 @@
+/* ================= Import / Export ================= */
+.io-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+}
+.io-bar button {
+  flex: 1;
+  border-color: var(--muted);
+}
+.panel.file-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -8px;
+}

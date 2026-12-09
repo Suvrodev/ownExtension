@@ -6,6 +6,7 @@ import { initStorageBar } from "./storageBar.js";
 import { init as initData } from "./bookmarkData.js";
 
 import { initImportExport } from "./importExport.js";
+import { initAiButton } from "./aiButton.js";
 
 initClock();
 initFrame();
@@ -14,3 +15,4 @@ initBookmarkUI();
 initStorageBar();
 initImportExport();
 initData();
+initAiButton();

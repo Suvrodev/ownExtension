@@ -51,10 +51,7 @@ export async function readFile(handle) {
     } catch {
       // keep a copy of the broken file before it gets overwritten
       if (text.trim()) {
-        const bak = await handle.getFileHandle(
-          `bookmarks.broken-${Date.now()}.json`,
-          { create: true },
-        );
+        const bak = await handle.getFileHandle(`bookmarks.broken-${Date.now()}.json`, { create: true });
         const w = await bak.createWritable();
         await w.write(text);
         await w.close();

@@ -1,0 +1,27 @@
+/* ================= AI button ================= */
+.ai-btn {
+  padding: 9px 22px;
+  background: linear-gradient(90deg, #10a37f, #4285f4, #a855f7, #d97757, #10a37f);
+  background-size: 300% 100%;
+  animation:
+    ai-flow 4s linear infinite,
+    ai-glow 2s ease-in-out infinite;
+}
+@keyframes ai-flow {
+  to {
+    background-position: -150% 0;
+  }
+}
+@keyframes ai-glow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(66, 133, 244, 0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-btn {
+    animation: none;
+  }
+}
