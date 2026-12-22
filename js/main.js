@@ -6,6 +6,10 @@ import { initStorageBar } from "./storageBar.js";
 import { init as initData } from "./bookmarkData.js";
 
 import { initImportExport } from "./importExport.js";
+import { initGithubUI } from "./githubUI.js";
+import { initAvatar } from "./avatar.js";
+import { initRoutine } from "./routine.js";
+import { initSubjects } from "./subjects.js";
 import { initAiButton } from "./aiButton.js";
 
 initClock();
@@ -15,4 +19,8 @@ initBookmarkUI();
 initStorageBar();
 initImportExport();
 initData();
+initGithubUI();
+initAvatar();
+initRoutine();
+initSubjects();
 initAiButton();

@@ -6,8 +6,9 @@
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
-  "permissions": ["declarativeNetRequest", "storage"],
-  "host_permissions": ["*://*.biddabari.com/*"],
+  "permissions": ["declarativeNetRequest", "storage", "alarms"],
+  "background": { "service_worker": "backupWorker.js", "type": "module" },
+  "host_permissions": ["*://*.biddabari.com/*", "https://api.github.com/*"],
   "declarative_net_request": {
     "rule_resources": [
       {

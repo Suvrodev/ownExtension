@@ -1,0 +1,57 @@
+/* ================= Education Time Zone ================= */
+.routine-btn {
+  background: linear-gradient(135deg, #0ea5a4, #22c55e);
+  white-space: nowrap;
+}
+.routine-btn:hover {
+  box-shadow: 0 8px 18px rgba(14, 165, 164, 0.45);
+}
+
+.routine-box {
+  width: 400px;
+  padding: 16px;
+}
+.routine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.routine-head h3 {
+  margin: 0;
+}
+.routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.routine-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+.routine-time {
+  flex: none;
+  min-width: 78px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5a4, #22c55e);
+}
+.routine-subject {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .routine-btn {
+    display: none;
+  }
+}
