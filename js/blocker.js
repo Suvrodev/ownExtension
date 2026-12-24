@@ -1,4 +1,5 @@
-// "Block" button: websites added here cannot be opened until they are unblocked.
+// "Block" button: websites added here can be blocked / unblocked with one click.
+// Unblocking keeps the website in the list (green), blocking turns it red.
 // Uses Chrome's declarativeNetRequest dynamic rules (no extra permission needed).
 import { showToast } from "./toast.js";
 
@@ -20,27 +21,45 @@ export function normalizeSite(input) {
   return /^([a-z0-9-]+\.)+[a-z0-9-]{2,}$/.test(host) ? host : "";
 }
 
-const isProtected = (h) => PROTECTED.some((p) => h === p || h.endsWith("." + p));
+const isProtected = (h) =>
+  PROTECTED.some((p) => h === p || h.endsWith("." + p));
 
-async function getList() {
-  return (await chrome.storage.local.get(KEY))[KEY] || [];
+// Saved list: [{ site, blocked }]. Older versions saved plain strings (= blocked).
+export function normalizeList(raw) {
+  return (Array.isArray(raw) ? raw : [])
+    .map((x) =>
+      typeof x === "string"
+        ? { site: x, blocked: true }
+        : { site: x && x.site, blocked: !!(x && x.blocked) },
+    )
+    .filter((x) => x.site);
 }
 
-// Makes Chrome's blocking rules match the list (also covers subdomains)
+// Chrome rules only for the sites that are currently blocked
+export function buildRules(list) {
+  return list
+    .filter((x) => x.blocked)
+    .map((x, i) => ({
+      id: i + 1,
+      priority: 1,
+      action: { type: "block" },
+      condition: {
+        urlFilter: `||${x.site}^`,
+        resourceTypes: ["main_frame", "sub_frame"],
+      },
+    }));
+}
+
+async function getList() {
+  return normalizeList((await chrome.storage.local.get(KEY))[KEY]);
+}
+
 async function syncRules(list) {
   const dnr = chrome.declarativeNetRequest;
   const old = await dnr.getDynamicRules();
   await dnr.updateDynamicRules({
     removeRuleIds: old.map((r) => r.id),
-    addRules: list.map((site, i) => ({
-      id: i + 1,
-      priority: 1,
-      action: { type: "block" },
-      condition: {
-        urlFilter: `||${site}^`,
-        resourceTypes: ["main_frame", "sub_frame"],
-      },
-    })),
+    addRules: buildRules(list),
   });
 }
 
@@ -63,32 +82,63 @@ export function initBlocker() {
   const close = () => modal.classList.add("hidden");
 
   function render() {
-    count.textContent = list.length ? list.length : "";
+    const blockedCount = list.filter((x) => x.blocked).length;
+    count.textContent = blockedCount || "";
     listEl.textContent = "";
     if (!list.length) {
       const e = document.createElement("div");
       e.className = "block-empty";
-      e.textContent = "Kono website block kora nei.";
+      e.textContent = "Kono website add kora nei.";
       listEl.appendChild(e);
       return;
     }
-    list.forEach((site) => {
+    list.forEach((item) => {
       const row = document.createElement("div");
       row.className = "block-row";
+
+      const dot = document.createElement("span");
+      dot.className = "block-dot " + (item.blocked ? "on" : "off");
+      dot.title = item.blocked ? "Blocked" : "Unblocked";
+
       const name = document.createElement("span");
       name.className = "block-site";
-      name.textContent = site;
-      const btn = document.createElement("button");
-      btn.className = "btn-ghost";
-      btn.type = "button";
-      btn.textContent = "Unblock";
-      btn.addEventListener("click", () => unblock(site));
-      row.append(name, btn);
+      name.textContent = item.site;
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className =
+        "block-toggle " + (item.blocked ? "do-unblock" : "do-block");
+      toggle.textContent = item.blocked ? "Unblock" : "Block";
+      toggle.addEventListener("click", () =>
+        setBlocked(item.site, !item.blocked),
+      );
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn-ghost block-del";
+      del.title = "List theke muche felo";
+      del.textContent = "✕";
+      del.addEventListener("click", () => remove(item.site));
+
+      row.append(dot, name, toggle, del);
       listEl.appendChild(row);
     });
   }
 
-  async function block() {
+  async function save(next, message) {
+    try {
+      await applyList(next);
+      list = next;
+      render();
+      if (message) showToast(message);
+      return true;
+    } catch (e) {
+      showToast("Hoyni: " + e.message);
+      return false;
+    }
+  }
+
+  async function add() {
     const site = normalizeSite(input.value);
     if (!site) {
       showToast("Website-er naam thik na (jemon facebook.com)");
@@ -96,35 +146,39 @@ export function initBlocker() {
     }
     if (isProtected(site))
       return showToast(site + " block kora jabe na, eta tomar new tab-er page");
-    if (list.includes(site)) return showToast(site + " age theke block kora ache");
-    try {
-      await applyList([...list, site]);
-      list = [...list, site];
+
+    const existing = list.find((x) => x.site === site);
+    if (existing) {
       input.value = "";
-      render();
-      showToast(site + " block kora holo");
-    } catch (e) {
-      showToast("Block hoyni: " + e.message);
+      if (existing.blocked)
+        return showToast(site + " age theke block kora ache");
+      return setBlocked(site, true);
     }
+    if (
+      await save([...list, { site, blocked: true }], site + " block kora holo")
+    )
+      input.value = "";
   }
 
-  async function unblock(site) {
-    try {
-      const next = list.filter((s) => s !== site);
-      await applyList(next);
-      list = next;
-      render();
-      showToast(site + " unblock kora holo");
-    } catch (e) {
-      showToast("Unblock hoyni: " + e.message);
-    }
-  }
+  // Block / Unblock: the website stays in the list either way
+  const setBlocked = (site, blocked) =>
+    save(
+      list.map((x) => (x.site === site ? { ...x, blocked } : x)),
+      site + (blocked ? " block kora holo" : " unblock kora holo"),
+    );
+
+  // only the small ✕ button removes a website from the list
+  const remove = (site) =>
+    save(
+      list.filter((x) => x.site !== site),
+      site + " list theke muche fela holo",
+    );
 
   document.getElementById("blockBtn").addEventListener("click", open);
   document.getElementById("blockClose").addEventListener("click", close);
-  document.getElementById("blockAdd").addEventListener("click", block);
+  document.getElementById("blockAdd").addEventListener("click", add);
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") block();
+    if (e.key === "Enter") add();
   });
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();
