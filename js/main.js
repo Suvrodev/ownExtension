@@ -10,6 +10,7 @@ import { initGithubUI } from "./githubUI.js";
 import { initAvatar } from "./avatar.js";
 import { initRoutine } from "./routine.js";
 import { initSubjects } from "./subjects.js";
+import { initBlocker } from "./blocker.js";
 import { initAiButton } from "./aiButton.js";
 
 initClock();
@@ -23,4 +24,5 @@ initGithubUI();
 initAvatar();
 initRoutine();
 initSubjects();
+initBlocker();
 initAiButton();

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/avatar.css" />
     <link rel="stylesheet" href="css/routine.css" />
     <link rel="stylesheet" href="css/subjects.css" />
+    <link rel="stylesheet" href="css/blocker.css" />
   </head>
   <body>
     <div class="bg-glow g1"></div>
@@ -48,6 +49,9 @@
         </button>
         <div id="clock" class="clock"></div>
         <button id="bmToggle" title="Bookmarks">★ Bookmarks</button>
+        <button id="blockBtn" class="block-btn" type="button" title="Block websites">
+          🚫 Block<span id="blockCount" class="block-count"></span>
+        </button>
         <button id="reloadBtn" title="Reload">⟳ Reload</button>
       </div>
     </header>
@@ -169,6 +173,21 @@
           <button id="subjectClose" class="btn-ghost" type="button" title="Close">✕</button>
         </div>
         <div id="subjectList" class="topic-list"></div>
+      </div>
+    </div>
+
+    <!-- Block websites modal -->
+    <div id="blockModal" class="modal hidden">
+      <div class="modal-box block-box">
+        <div class="block-head">
+          <h3>🚫 Block websites</h3>
+          <button id="blockClose" class="btn-ghost" type="button" title="Close">✕</button>
+        </div>
+        <div class="block-add">
+          <input id="blockInput" type="text" placeholder="facebook.com" autocomplete="off" />
+          <button id="blockAdd" type="button">Block</button>
+        </div>
+        <div id="blockList" class="block-list"></div>
       </div>
     </div>
 

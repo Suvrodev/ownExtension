@@ -1,0 +1,88 @@
+/* ================= Block websites ================= */
+.block-btn {
+  white-space: nowrap;
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+}
+.block-btn:hover {
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.45);
+}
+.block-count {
+  margin-left: 4px;
+  padding: 1px 7px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.block-count:empty {
+  display: none;
+}
+
+.block-box {
+  width: 400px;
+  padding: 16px;
+}
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.block-head h3 {
+  margin: 0;
+}
+.block-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.block-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 11px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+.block-add input:focus {
+  border-color: var(--accent);
+}
+.block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.block-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+}
+.block-site {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.block-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+@media (max-width: 900px) {
+  .block-btn {
+    display: none;
+  }
+}
